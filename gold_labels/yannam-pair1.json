@@ -1,0 +1,33 @@
+{
+  "pair_id": "yannam-pair1",
+  "domain": "Information Retrieval / Recommender Systems (Collaborative Filtering)",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": [
+      "Xiangnan He",
+      "Lizi Liao",
+      "Hanwang Zhang",
+      "Liqiang Nie",
+      "Xia Hu",
+      "Tat-Seng Chua"
+    ],
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": [
+      "Steffen Rendle",
+      "Walid Krichene",
+      "Li Zhang",
+      "John Anderson"
+    ],
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Whether neural network-based learned similarity functions (MLP and NeuMF) outperform a simple dot-product matrix factorization model for top-K implicit collaborative filtering recommendation.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Abstract; Section 1 (Introduction); Section 3.3 (Multi-Layer Perceptron) & Section 3.4 (Fusion of GMF and MLP); Section 4.2 (Performance Comparison (RQ1)), Figure 4, and Figure 5: Paper A states that NeuMF achieves the best performance on both MovieLens and Pinterest, outperforming eALS and BPR by an average of 4.5% and 4.9% respectively (statistically significant at p < 0.01), and that learned non-linear neural interaction functions overcome the limitations of MF's inner product.",
+  "evidence_b": "Abstract; Section 1 (Introduction); Section 3.3 (Results), Section 3.3.1 (Matrix Factorization vs MLP), Section 3.3.2 (Matrix Factorization vs NeuMF), Section 3.4 (Further comparison), and Figure 2: Re-evaluating on the same MovieLens and Pinterest splits and metrics (HR@10 and NDCG@10), Paper B finds that a properly set-up dot-product MF model substantially outperforms MLP and NeuMF across evaluation metrics and embedding dimensions (with only one exception at d=192 on MovieLens HR for pretrained NeuMF), concluding that MLP-learned similarities are not superior to a dot product.",
+  "explanation": "He et al. (2017) report that neural collaborative filtering models using learned similarities—particularly NeuMF and deep MLPs—outperform matrix factorization baselines (such as eALS and BPR) on MovieLens and Pinterest top-K recommendation. Rendle et al. (2020) revisit the exact same datasets and evaluation protocol and find the opposite empirical outcome: a well-tuned dot-product matrix factorization model beats MLP and NeuMF across metrics and embedding dimensions, alongside showing that MLPs struggle to approximate dot products efficiently and incur higher serving costs."
+}

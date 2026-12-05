@@ -1,0 +1,36 @@
+{
+  "pair_id": "yannam-pair3",
+  "domain": "Natural Language Processing / Large Language Model Prompting",
+  "paper_a": {
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "authors": [
+      "Jason Wei",
+      "Xuezhi Wang",
+      "Brian Ichter",
+      "Dale Schuurmans",
+      "Maarten Bosma",
+      "Fei Xia",
+      "Ed H. Chi",
+      "Quoc V. Le",
+      "Denny Zhou"
+    ],
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2201.11903"
+  },
+  "paper_b": {
+    "title": "Larger Language Models Don't Care How You Think: Why Chain-of-Thought Prompting Fails in Subjective Tasks",
+    "authors": [
+      "Georgios Chochlakis",
+      "Niyantha Maruthu Pandiyan",
+      "Kristina Lerman",
+      "Shrikanth Narayanan"
+    ],
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/abs/2409.06173"
+  },
+  "conflicting_claim": "Whether Chain-of-Thought (CoT) prompting improves large language model performance over standard prompting/in-context learning, particularly in larger or more capable models.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Abstract, Section 1 (Introduction), Section 3.2 (Results, Figure 4), Section 4 (Commonsense Reasoning, Figure 7), Section 5 (Symbolic Reasoning, Figure 8), Section 6 (Discussion), and Appendix Table 1 & Table 2 report substantial CoT accuracy gains over standard few-shot prompting on multi-step arithmetic, commonsense, and symbolic tasks—especially at larger scales (~100B+ parameters, such as PaLM 540B reaching 56.9% vs. 17.9% standard on GSM8K in Table 1/Table 2).",
+  "evidence_b": "Abstract, Section I (Introduction), Section IV-C (Performance gains from CoT, Fig. 1), Section IV-D (Reasoning Priors, Fig. 2), and Section V (Conclusion) report that on complex subjective multilabel tasks (MFRC and GoEmotions), CoT does not improve performance over ICL overall, offers little to no improvement for larger/more capable models (e.g., GPT and Llama-3), and exhibits posterior collapse toward task/reasoning priors despite prompt demonstrations.",
+  "explanation": "Paper A and Paper B appear to disagree on whether CoT prompting improves LLM performance—especially in stronger/larger models—because they examine fundamentally different task scopes and problem definitions. Paper A focuses on objective or structured multi-step tasks (arithmetic word problems, commonsense QA/planning, and symbolic manipulation) where intermediate steps decompose verifiable reasoning, whereas Paper B targets subjective multilabel tasks (emotions and moral foundations) involving crowd truth, label correlations, and strong prior pull. Thus, the apparent conflict reflects a mismatch in task scope and definition rather than a direct refutation on identical benchmarks."
+}

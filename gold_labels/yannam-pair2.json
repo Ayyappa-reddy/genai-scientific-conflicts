@@ -1,0 +1,33 @@
+{
+  "pair_id": "yannam-pair2",
+  "domain": "Natural Language Processing / Transformer Architectures",
+  "paper_a": {
+    "title": "Are Sixteen Heads Really Better than One?",
+    "authors": [
+      "Paul Michel",
+      "Omer Levy",
+      "Graham Neubig"
+    ],
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1905.10650"
+  },
+  "paper_b": {
+    "title": "Attention Is All You Need",
+    "authors": [
+      "Ashish Vaswani",
+      "Llion Jones",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Aidan N. Gomez",
+      "Lukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1706.03762"
+  },
+  "conflicting_claim": "Whether multi-head attention is broadly essential rather than largely redundant compared to single-head attention in Transformer models.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 1 (Introduction), Section 3.2 (Ablating One Head, Figures 1a-1b, Table 1), Section 3.3 (Ablating All Heads but One, Tables 2-3, Figure 2), Section 4.2 (Effect of Pruning on BLEU/Accuracy, Figures 3a-3b), and Section 8 (Conclusion) show that most individual heads can be removed at test time without significant loss, single-head layer reductions yield no statistically significant degradation across all 12 BERT layers on MNLI-matched (Table 3) and 50% of WMT layers on newstest2014 (Figure 2), and up to 20% (WMT) or 40% (BERT) of heads can be iteratively pruned with little noticeable drop, while noting sharp drops if pruned too far or in WMT encoder-decoder attention (Table 2, Section 5).",
+  "evidence_b": "Section 2 (Background), Section 3.2.2 (Multi-Head Attention), Section 6.2 (Model Variations, Table 3 row A), and Section 7 (Conclusion) state that multi-head attention allows joint attention to different representation subspaces at different positions that a single head inhibits via averaging, and report in Table 3 row (A) that reducing to a single head (h=1, d_k=d_v=512) lowers WMT 2014 EN-DE newstest2013 BLEU from 25.8 (base, h=8) to 24.9 (-0.9 BLEU).",
+  "explanation": "Vaswani et al. (2017) argue that multi-head attention is needed so models can attend to different representation subspaces and positions without single-head averaging, observing a 0.9 BLEU drop with a single head on WMT EN-DE newstest2013. Michel et al. (2019) find that in trained models, many individual heads are redundant at inference time, single-head reductions in individual layers often cause no statistically significant performance drop, and 20% to 40% of heads can be pruned without noticeable degradation. However, the conflict is partial rather than absolute because Paper A also observes severe degradation when pruning is pushed too far or applied heavily to encoder-decoder attention, and the two studies evaluate different setups and head-count/dimension regimes."
+}

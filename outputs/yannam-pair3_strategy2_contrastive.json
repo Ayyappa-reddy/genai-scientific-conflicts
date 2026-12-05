@@ -1,0 +1,9 @@
+{
+  "conflicting_claim": "Chain-of-thought prompting consistently enhances large language model performance on complex reasoning tasks versus failing to provide benefits in subjective task domains.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A demonstrates that chain-of-thought prompting substantially improves performance across complex reasoning benchmarks, such as arithmetic, symbolic, and commonsense tasks. In contrast, Paper B reports that chain-of-thought prompting fails to improve performance over standard in-context learning in larger language models on subjective domains like emotion and morality. This conflict stems from a difference in task scope, contrasting objective tasks requiring multi-step formal deduction with subjective tasks driven by model priors.",
+  "pair_id": "yannam-pair3",
+  "strategy": "strategy2_contrastive",
+  "model": "gemini-3.8-flash",
+  "sentence_count": 3
+}
